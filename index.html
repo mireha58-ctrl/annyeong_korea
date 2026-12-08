@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>annyeong korea — 제 1과 안녕하세요</title>
+  <style>
+    :root {
+      --bg: #eef5f3;
+      --card: #ffffff;
+      --teal: #0f766e;
+      --teal-dark: #115e59;
+      --teal-soft: #e6f4f1;
+      --ink: #0f172a;
+      --muted: #52606d;
+      --border: #d5e5e1;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --warn-bg: #fef3c7;
+      --warn: #92400e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 12px 12px 48px;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, var(--teal-dark), var(--teal));
+      color: #fff;
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: 0 8px 24px rgba(15, 118, 110, 0.16);
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-sub {
+      font-size: 13px;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      padding: 8px 13px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+    }
+
+    .btn-soft {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      border-color: #b7dcd4;
+    }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .progress-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-top: 12px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .bar-track {
+      height: 11px;
+      background: #e2ece9;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0d9488, #16a34a);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .parts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .part-btn {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 8px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .part-btn span {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .part-btn.active {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--teal-dark);
+    }
+
+    .modes-bar {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 10px 2px 4px;
+      scrollbar-width: none;
+    }
+
+    .modes-bar::-webkit-scrollbar { display: none; }
+
+    .mode-pill {
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mode-pill.active {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+    }
+
+    .subbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 12px;
+    }
+
+    .lang-group, .filter-group {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: #f8fbfa;
+      color: var(--ink);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--teal-dark);
+      color: #fff;
+      border-color: var(--teal-dark);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 16px;
+      margin-top: 12px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+    }
+
+    .badge.learned {
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .badge.unlearned {
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+
+    .word-box {
+      background: linear-gradient(180deg, #f6fbfa, #edf7f5);
+      border: 1px solid #cce3de;
+      border-radius: 18px;
+      padding: 20px 14px;
+      text-align: center;
+    }
+
+    .kr-word {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--teal-dark);
+      margin-bottom: 4px;
+    }
+
+    .pron {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .meaning {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .example-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: left;
+      margin-top: 10px;
+    }
+
+    .example-kr {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .example-tr {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 14px;
+    }
+
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 540px) {
+      .options-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .opt-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      padding: 12px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .opt-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    .opt-btn.wrong {
+      background: var(--err-bg);
+      border-color: var(--err);
+      color: var(--err);
+    }
+
+    .sentence-area {
+      min-height: 62px;
+      border: 2px dashed #99c5bc;
+      background: #f8fcfa;
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    .word-chip {
+      border: 1px solid #86bdb2;
+      background: #e6f4f1;
+      color: var(--teal-dark);
+      padding: 7px 12px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .word-chip.used { opacity: 0.35; }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .feedback.ok { background: var(--ok-bg); color: var(--ok); }
+    .feedback.err { background: var(--err-bg); color: var(--err); }
+
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    textarea { min-height: 76px; resize: vertical; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 540px) {
+      .form-grid.two { grid-template-columns: 1fr 1fr; }
+    }
+
+    .drawer {
+      display: none;
+      background: var(--card);
+      border: 2px solid var(--teal);
+      border-radius: 18px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+
+    .drawer.open { display: block; }
+
+    .vocab-list {
+      margin-top: 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .vocab-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fafcfc;
+      font-size: 14px;
+    }
+
+    .video-frame {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 16px;
+      background: #0f172a;
+      margin-top: 10px;
+    }
+
+    .video-frame iframe, .video-frame video {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: 0;
+    }
+
+    .muted { color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="topbar-row">
+        <div>
+          <div class="brand-title">annyeong korea — 제 1과 안녕하세요</div>
+          <div class="brand-sub">1-dars: Salomlashish, davlatlar, kasblar va gap tuzish</div>
+        </div>
+        <button class="btn btn-ghost-light" id="toggleMenuBtn">≡ Platforma menyusi</button>
+      </div>
+    </div>
+
+    <div class="drawer" id="menuDrawer">
+      <div class="topbar-row">
+        <strong>+ Yangi so‘z / gap tuzish / video qo‘shish</strong>
+        <button class="btn" id="closeMenuBtn">Yopish ✕</button>
+      </div>
+      <p class="muted" style="margin:6px 0 10px;">
+        Bu yerda yangi lug‘at kartochkasi, gap tuzish mashqi yoki video dars havolasini qo‘shishingiz mumkin. Ma’lumotlar brauzerda saqlanadi.
+      </p>
+
+      <div class="form-grid two">
+        <div>
+          <label class="muted">Bo‘lim</label>
+          <select id="newCat">
+            <option value="salom">Salomlashish</option>
+            <option value="davlat">Davlat va millat</option>
+            <option value="kasb">Kasb va gap tuzish</option>
+          </select>
+        </div>
+        <div>
+          <label class="muted">Koreyscha so‘z</label>
+          <input type="text" id="newKr" placeholder="Masalan: 한국어" />
+        </div>
+        <div>
+          <label class="muted">O‘qilishi (talaffuz)</label>
+          <input type="text" id="newPron" placeholder="Masalan: hangugeo" />
+        </div>
+        <div>
+          <label class="muted">O‘zbekcha tarjimasi</label>
+          <input type="text" id="newUz" placeholder="Masalan: koreys tili" />
+        </div>
+        <div>
+          <label class="muted">Inglizcha (ixtiyoriy)</label>
+          <input type="text" id="newEn" placeholder="Korean language" />
+        </div>
+        <div>
+          <label class="muted">Ruscha (ixtiyoriy)</label>
+          <input type="text" id="newRu" placeholder="Корейский язык" />
+        </div>
+      </div>
+
+      <div class="form-grid" style="margin-top:10px;">
+        <div>
+          <label class="muted">Misol gap (koreyscha)</label>
+          <input type="text" id="newExKr" placeholder="저는 한국어를 공부해요." />
+        </div>
+        <div>
+          <label class="muted">Misol gap tarjimasi (o‘zbekcha)</label>
+          <input type="text" id="newExUz" placeholder="Men koreys tilini o‘rganyapman." />
+        </div>
+        <div>
+          <label class="muted">Video dars havolasi (YouTube yoki .mp4 link)</label>
+          <input type="text" id="newVideoUrl" placeholder="https://www.youtube.com/watch?v=..." />
+        </div>
+        <div>
+          <label class="muted">Video dars sarlavhasi</label>
+          <input type="text" id="newVideoTitle" placeholder="1-dars: Salomlashish va tanishuv" />
+        </div>
+      </div>
+
+      <div class="actions-row" style="justify-content:flex-start;">
+        <button class="btn btn-primary" id="saveNewItemBtn">+ Saqlash</button>
+        <button class="btn btn-soft" id="copyReportBtn">Natijani nusxalash</button>
+        <button class="btn" id="resetProgressBtn">Progressni nolga tushirish</button>
+      </div>
+      <div id="reportPreview" class="muted" style="margin-top:8px;"></div>
+    </div>
+
+    <div class="progress-box">
+      <div class="progress-meta">
+        <span id="progressText">O‘rganildi: 0 / 0 (0%)</span>
+        <span id="scoreText" style="color:var(--teal-dark);">Ball: 0</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill" id="progressBar"></div>
+      </div>
+      <div class="parts-grid">
+        <button class="part-btn active" data-part="1">1-qism<span>[1–6]</span></button>
+        <button class="part-btn" data-part="2">2-qism<span>[7–12]</span></button>
+        <button class="part-btn" data-part="all">Umumiy<span>[Barchasi]</span></button>
+      </div>
+    </div>
+
+    <div class="modes-bar" id="modesBar">
+      <button class="mode-pill active" data-mode="flashcards">Kartochkalar</button>
+      <button class="mode-pill" data-mode="word-quiz">So‘z testi</button>
+      <button class="mode-pill" data-mode="gap-quiz">Gap testi</button>
+      <button class="mode-pill" data-mode="sentence">Gap tuzish</button>
+      <button class="mode-pill" data-mode="writing">Yozish mashqi</button>
+      <button class="mode-pill" data-mode="shadowing">Shadowing</button>
+      <button class="mode-pill" data-mode="video">Video dars</button>
+    </div>
+
+    <div class="subbar">
+      <div class="lang-group" id="langGroup">
+        <span class="muted">Til:</span>
+        <button class="chip active" data-lang="uz">UZ</button>
+        <button class="chip" data-lang="en">EN</button>
+        <button class="chip" data-lang="ru">RU</button>
+      </div>
+      <div class="filter-group" id="filterGroup">
+        <button class="chip active" data-filter="all">Hammasi</button>
+        <button class="chip" data-filter="unlearned">O‘rganilmagan</button>
+        <button class="chip" data-filter="learned">O‘rganilgan</button>
+      </div>
+    </div>
+
+    <div id="stage"></div>
+
+    <div class="card">
+      <div class="card-top">
+        <strong>So‘zlar ro‘yxati (o‘rganganlaringiz belgilangan)</strong>
+        <span class="muted" id="listCountText"></span>
+      </div>
+      <div class="vocab-list" id="vocabList"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "annyeong_korea_lesson1_v1";
+
+    const DEFAULT_DATA = {
+      items: [
+        {
+          id: 1,
+          cat: "salom",
+          kr: "안녕하세요",
+          pron: "annyeonghaseyo",
+          uz: "Assalomu alaykum / Salom",
+          en: "Hello",
+          ru: "Здравствуйте / Привет",
+          exKr: "선생님, 안녕하세요!",
+          exUz: "Ustoz, assalomu alaykum!",
+          words: ["선생님,", "안녕하세요!"]
+        },
+        {
+          id: 2,
+          cat: "salom",
+          kr: "감사합니다",
+          pron: "gamsahamnida",
+          uz: "Rahmat",
+          en: "Thank you",
+          ru: "Спасибо",
+          exKr: "정말 감사합니다.",
+          exUz: "Katta rahmat.",
+          words: ["정말", "감사합니다."]
+        },
+        {
+          id: 3,
+          cat: "salom",
+          kr: "죄송합니다",
+          pron: "joesonghamnida",
+          uz: "Kechirasiz / Uzr",
+          en: "I'm sorry",
+          ru: "Извините",
+          exKr: "늦어서 죄송합니다.",
+          exUz: "Kechikkanim uchun uzr.",
+          words: ["늦어서", "죄송합니다."]
+        },
+        {
+          id: 4,
+          cat: "davlat",
+          kr: "어느 나라",
+          pron: "eoneu nara",
+          uz: "Qaysi davlat",
+          en: "Which country",
+          ru: "Какая страна",
+          exKr: "어느 나라 사람이에요?",
+          exUz: "Qaysi davlat fuqarosiz?",
+          words: ["어느", "나라", "사람이에요?"]
+        },
+        {
+          id: 5,
+          cat: "davlat",
+          kr: "우즈베키스탄",
+          pron: "ujeubekiseutan",
+          uz: "O‘zbekiston",
+          en: "Uzbekistan",
+          ru: "Узбекистан",
+          exKr: "저는 우즈베키스탄 사람이에요.",
+          exUz: "Men o‘zbekistonlikman.",
+          words: ["저는", "우즈베키스탄", "사람이에요."]
+        },
+        {
+          id: 6,
+          cat: "davlat",
+          kr: "한국 사람",
+          pron: "han-guk saram",
+          uz: "Koreys (odam)",
+          en: "Korean person",
+          ru: "Кореец / кореянка",
+          exKr: "친구는 한국 사람이에요.",
+          exUz: "Do‘stim koreys.",
+          words: ["친구는", "한국", "사람이에요."]
+        },
+        {
+          id: 7,
+          cat: "kasb",
+          kr: "학생",
+          pron: "haksaeng",
+          uz: "O‘quvchi / talaba",
+          en: "Student",
+          ru: "Ученик / студент",
+          exKr: "저는 학생입니다.",
+          exUz: "Men o‘quvchiman.",
+          words: ["저는", "학생입니다."]
+        },
+        {
+          id: 8,
+          cat: "kasb",
+          kr: "선생님",
+          pron: "seonsaengnim",
+          uz: "O‘qituvchi / ustoz",
+          en: "Teacher",
+          ru: "Учитель",
+          exKr: "그분은 선생님이에요.",
+          exUz: "U kishi o‘qituvchi.",
+          words: ["그분은", "선생님이에요."]
+        },
+        {
+          id: 9,
+          cat: "kasb",
+          kr: "회사원",
+          pron: "hoesawon",
+          uz: "Kompaniya xodimi",
+          en: "Office worker",
+          ru: "Офисный работник",
+          exKr: "형은 회사원이에요.",
+          exUz: "Akam kompaniya xodimi.",
+          words: ["형은", "회사원이에요."]
+        },
+        {
+          id: 10,
+          cat: "kasb",
+          kr: "의사",
+          pron: "uisa",
+          uz: "Shifokor",
+          en: "Doctor",
+          ru: "Врач",
+          exKr: "누나는 의사예요.",
+          exUz: "Opam shifokor.",
+          words: ["누나는", "의사예요."]
+        },
+        {
+          id: 11,
+          cat: "salom",
+          kr: "만나서 반갑습니다",
+          pron: "mannaseo bangapseumnida",
+          uz: "Tanishganimdan xursandman",
+          en: "Nice to meet you",
+          ru: "Приятно познакомиться",
+          exKr: "처음 뵙겠습니다. 만나서 반갑습니다.",
+          exUz: "Birinchi bor ko‘rishishim. Tanishganimdan xursandman.",
+          words: ["처음", "뵙겠습니다.", "만나서", "반갑습니다."]
+        },
+        {
+          id: 12,
+          cat: "davlat",
+          kr: "저",
+          pron: "jeo",
+          uz: "Men (muloyim)",
+          en: "I (polite)",
+          ru: "Я (вежливо)",
+          exKr: "저는 한국어를 공부해요.",
+          exUz: "Men koreys tilini o‘rganyapman.",
+          words: ["저는", "한국어를", "공부해요."]
+        }
+      ],
+      videos: [
+        {
+          title: "1-dars: Koreyscha salomlashish va tanishuv",
+          url: "https://www.youtube.com/watch?v=8jLw5q8zZ5c",
+          note: "Kartochkalarni o‘rganishdan oldin video darsni ko‘ring va yangi so‘zlarni daftariga yozib oling."
+        }
+      ],
+      learnedIds: [],
+      score: 0
+    };
+
+    let state = loadState();
+    let part = "1";
+    let mode = "flashcards";
+    let lang = "uz";
+    let filter = "all";
+    let idx = 0;
+    let builtWords = [];
+    let quizAnswered = false;
+    let quizPick = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_DATA);
+        const parsed = JSON.parse(raw);
+        return {
+          items: Array.isArray(parsed.items) && parsed.items.length ? parsed.items : structu
